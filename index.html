@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basilur Tea Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">BASILUR</div>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О бренде</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Искусство цейлонского чая</h1>
+        <p>Премиальные коллекции из Шри-Ланки</p>
+        <a href="catalog.html" class="btn">Смотреть каталог</a>
+    </div>
+</section>
+
+<!-- LUX ABOUT -->
+<section class="about-lux">
+    
+    <div class="about-text">
+        <h2>Искусство чая</h2>
+        <p>
+        Basilur — это не просто чай. Это философия вкуса, традиции Шри-Ланки 
+        и современный подход к созданию премиальных коллекций.
+        </p>
+
+        <p>
+        Мы отбираем лучшие листья, создаём уникальные купажи и превращаем каждую упаковку 
+        в произведение искусства.
+        </p>
+
+        <a href="about.html" class="btn">Узнать больше</a>
+    </div>
+
+    <div class="about-image"></div>
+
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+    <div class="container grid-3">
+
+        <div class="feature">
+            <h3>100% цейлонский чай</h3>
+            <p>Только лучшие плантации</p>
+        </div>
+
+        <div class="feature">
+            <h3>Уникальные купажи</h3>
+            <p>Фрукты, цветы и классика</p>
+        </div>
+
+        <div class="feature">
+            <h3>Подарочный формат</h3>
+            <p>Дизайнерские упаковки</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section dark">
+    <div class="container">
+        <h2>Популярные коллекции</h2>
+
+        <div class="grid-3">
+
+            <div class="product-card">
+    <img src="images/product1.jpg" loading="lazy">
+    <div class="product-info">
+        <h3>Чёрный чай</h3>
+        <span>1299 ₽</span>
+    </div>
+</div>
+
+            <div class="product-card">
+    <img src="images/product2.jpg" loading="lazy">
+    <div class="product-info">
+        <h3>Зеленый чай</h3>
+        <span>1299 ₽</span>
+    </div>
+</div>
+
+           <div class="product-card">
+    <img src="images/product3.jpg" loading="lazy">
+    <div class="product-info">
+        <h3>Подарочные наборы</h3> 
+        <span>3000 ₽</span>
+    </div>
+</div>
+
+        </div>
+    </div>
+</section>
+
+<!-- STORY FULL WIDTH -->
+<section class="image-block">
+    <div class="overlay">
+        <h2>Создано природой</h2>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section">
+    <div class="container">
+        <h2>Отзывы клиентов</h2>
+
+        <div class="grid-3">
+
+            <div class="review">
+                ⭐⭐⭐⭐⭐
+                <p>Лучший чай, который я пробовала</p>
+            </div>
+
+            <div class="review">
+                ⭐⭐⭐⭐⭐
+                <p>Очень красивый дизайн</p>
+            </div>
+
+            <div class="review">
+                ⭐⭐⭐⭐⭐
+                <p>Идеально для подарка</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Basilur Tea Россия</p>
+</footer>
+
+<!-- HEADER SCROLL SCRIPT -->
+<script>
+window.addEventListener("scroll", function(){
+    const header = document.querySelector(".header");
+
+    if(window.scrollY > 50){
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});
+</script>
+
+</body>
+</html>

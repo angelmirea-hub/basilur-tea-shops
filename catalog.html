@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог Basilur</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">BASILUR</div>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О бренде</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+</header>
+
+<!-- ИКОНКА КОРЗИНЫ -->
+<div class="cart-icon" onclick="toggleCart()">
+    🛒 (<span id="cart-count">0</span>)
+</div>
+
+<!-- КАТАЛОГ -->
+<section class="section" style="padding-top:120px;">
+    <div class="container">
+        <h1>Каталог</h1>
+
+        <div class="grid-3">
+
+            <!-- ТОВАР 1 -->
+            <div class="product-card" onclick="openProduct('Чёрный чай',1299,'images/product1.jpg')">
+                <img src="images/product1.jpg" loading="lazy">
+                <div class="product-info">
+                    <h3>Чёрный чай</h3>
+                    <span>1299 ₽</span>
+                </div>
+            </div>
+
+            <!-- ТОВАР 2 -->
+            <div class="product-card" onclick="openProduct('Зелёный чай',1099,'images/product2.jpg')">
+                <img src="images/product2.jpg" loading="lazy">
+                <div class="product-info">
+                    <h3>Зелёный чай</h3>
+                    <span>1099 ₽</span>
+                </div>
+            </div>
+
+            <!-- ТОВАР 3 -->
+            <div class="product-card" onclick="openProduct('Набор Basilur',2499,'images/product3.jpg')">
+                <img src="images/product3.jpg" loading="lazy">
+                <div class="product-info">
+                    <h3>Набор Basilur</h3>
+                    <span>2499 ₽</span>
+                </div>
+            </div>
+
+            <!-- ДОП ТОВАРЫ -->
+            <div class="product-card" onclick="openProduct('Подарочный набор',1999,'images/product4.jpg')">
+                <img src="images/product4.jpg" loading="lazy">
+                <div class="product-info">
+                    <h3>Подарочный набор</h3>
+                    <span>1999 ₽</span>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="openProduct('Чайный сет',2299,'images/product5.jpg')">
+                <img src="images/product5.jpg" loading="lazy">
+                <div class="product-info">
+                    <h3>Чайный сет</h3>
+                    <span>2299 ₽</span>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="openProduct('Коллекция Basilur',2799,'images/product6.jpg')">
+                <img src="images/product6.jpg" loading="lazy">
+                <div class="product-info">
+                    <h3>Коллекция Basilur</h3>
+                    <span>2799 ₽</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- КОРЗИНА -->
+<div class="cart" id="cart">
+    <h2>Корзина</h2>
+    <div id="cart-items"></div>
+    <p><b>Итого: <span id="total">0</span> ₽</b></p>
+    <button class="btn" onclick="checkout()">Оформить заказ</button>
+</div>
+
+<!-- JS -->
+<script>
+function openProduct(name, price, img){
+    window.location.href = `product.html?name=${name}&price=${price}&img=${img}`;
+}
+
+/* КОРЗИНА */
+function toggleCart(){
+    document.getElementById("cart").classList.toggle("active");
+}
+
+function updateCart(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let container = document.getElementById("cart-items");
+    let total = 0;
+
+    container.innerHTML = "";
+
+    cart.forEach((item,i)=>{
+        total += Number(item.price);
+
+        container.innerHTML += `
+        <div style="margin-bottom:10px;">
+            ${item.name} - ${item.price} ₽
+            <span onclick="removeItem(${i})" style="color:red;cursor:pointer;"> ✖</span>
+        </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("cart-count").innerText = cart.length;
+}
+
+function removeItem(i){
+    let cart = JSON.parse(localStorage.getItem("cart"));
+    cart.splice(i,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCart();
+}
+
+function checkout(){
+    alert("Заказ оформлен! (фейковая оплата)");
+    localStorage.removeItem("cart");
+    updateCart();
+}
+
+updateCart();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О бренде Basilur</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">BASILUR</div>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О бренде</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+</header>
+
+<!-- УНИКАЛЬНЫЙ HERO -->
+<section class="about-hero">
+    <div class="overlay">
+        <h1>История бренда Basilur</h1>
+    </div>
+</section>
+
+<!-- ТЕКСТ -->
+<section class="section">
+    <div class="container">
+        <h2>Традиции Шри-Ланки</h2>
+
+        <p>
+        Basilur — это бренд, который родился на острове Шри-Ланка — родине настоящего цейлонского чая.
+        Мы сохраняем вековые традиции производства и соединяем их с современными технологиями.
+        </p>
+
+        <p>
+        Каждый чайный лист проходит строгий контроль качества, чтобы вы получали только лучший вкус.
+        Мы создаём не просто напиток — мы создаём атмосферу уюта и наслаждения.
+        </p>
+    </div>
+</section>
+
+<!-- КАРТИНКА + ТЕКСТ -->
+<section class="about-lux">
+    
+    <div class="about-image about-img-2"></div>
+
+    <div class="about-text">
+        <h2>Философия вкуса</h2>
+        <p>
+        На протяжении тысячелетий чай был не просто напитком. Это был ритуал, момент умиротворения и связующее звено между природой и благополучием человека. На южной окраине Шри-Ланки, в теплых, залитых солнцем низинах региона Рухуна, в поместье Базилур выращивают чай из Camellia sinensis в тщательно сбалансированных природных условиях.
+        </p>
+
+        <p>
+        Здесь до сих пор практикуют искусство приготовления чая так, как это делали многие поколения назад. Никаких машин, никаких упрощений. Только вдумчивое мастерство, позволяющее сохранить как вкусовую насыщенность, так и оздоровительный потенциал каждого листочка. В результате получается коллекция, в каждой чашке которой чувствуется дух этой земли.
+        </p>
+    </div>
+
+</section>
+
+<!-- FULL IMAGE -->
+<section class="image-block">
+    <div class="overlay">
+        <h2>Создано природой</h2>
+    </div>
+</section>
+
+<!-- ПРЕИМУЩЕСТВА -->
+<section class="section dark">
+    <div class="container">
+        <h2>Почему выбирают Basilur</h2>
+
+        <p>✔ 100% цейлонский чай</p>
+        <p>✔ Уникальные вкусовые коллекции</p>
+        <p>✔ Международные стандарты качества</p>
+        <p>✔ Идеально для подарка</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Basilur Tea Россия</p>
+</footer>
+
+<script>
+window.addEventListener("scroll", function(){
+    const header = document.querySelector(".header");
+
+    if(window.scrollY > 50){
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});
+</script>
+
+</body>
+</html>

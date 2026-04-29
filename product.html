@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Товар</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">BASILUR</div>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+    </nav>
+</header>
+
+<!-- ИКОНКА КОРЗИНЫ -->
+<div class="cart-icon" onclick="toggleCart()">
+    🛒 (<span id="cart-count">0</span>)
+</div>
+
+<!-- СТРАНИЦА ТОВАРА -->
+<section class="product-page">
+
+    <div class="product-left">
+        <img id="product-img" src="images/product1.jpg" loading="lazy">  
+    </div>
+
+    <div class="product-right">
+
+        <h1 id="product-title">Название</h1>
+
+        <p class="product-desc">
+            Премиальный цейлонский чай Basilur. 
+            Отборные листья, насыщенный вкус и аромат.
+            Идеален для подарка и ежедневного чаепития.
+        </p>
+
+        <div class="product-meta">
+            <p>🌿 100% цейлонский чай</p>
+            <p>🎁 Подарочная упаковка</p>
+            <p>⭐ Премиум качество</p>
+        </div>
+
+        <h2 id="product-price">1299 ₽</h2>
+
+        <button class="btn" onclick="addToCart()">Добавить в корзину</button>
+
+    </div>
+
+</section>
+
+<!-- КОРЗИНА -->
+<div class="cart" id="cart">
+    <h2>Корзина</h2>
+    <div id="cart-items"></div>
+    <p><b>Итого: <span id="total">0</span> ₽</b></p>
+    <button class="btn" onclick="openCheckout()">Оформить заказ</button>
+</div>
+
+<!-- ОПЛАТА -->
+<div class="checkout" id="checkout">
+    <div class="checkout-box">
+
+        <span class="close" onclick="closeCheckout()">✖</span>
+
+        <h2>Оплата заказа</h2>
+
+        <input placeholder="Номер карты">
+        <input placeholder="Срок (MM/YY)">
+        <input placeholder="CVC">
+
+        <button class="btn" onclick="paySuccess()">Оплатить</button>
+
+    </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name");
+const price = params.get("price");
+const img = params.get("img");
+
+document.getElementById("product-title").innerText = name;
+document.getElementById("product-price").innerText = price + " ₽";
+document.getElementById("product-img").src = img;
+
+/* ДОБАВЛЕНИЕ */
+function addToCart(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({name, price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCart();
+    toggleCart();
+}
+
+/* КОРЗИНА */
+function toggleCart(){
+    document.getElementById("cart").classList.toggle("active");
+}
+
+function updateCart(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let container = document.getElementById("cart-items");
+    let total = 0;
+
+    container.innerHTML = "";
+
+    cart.forEach((item,i)=>{
+        total += Number(item.price);
+
+        container.innerHTML += `
+        <div style="margin-bottom:10px;">
+            ${item.name} - ${item.price} ₽
+            <span onclick="removeItem(${i})" style="color:red;cursor:pointer;"> ✖</span>
+        </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("cart-count").innerText = cart.length;
+}
+
+function removeItem(i){
+    let cart = JSON.parse(localStorage.getItem("cart"));
+    cart.splice(i,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCart();
+}
+
+/* ОПЛАТА */
+function openCheckout(){
+    document.getElementById("checkout").classList.add("active");
+}
+
+function closeCheckout(){
+    document.getElementById("checkout").classList.remove("active");
+}
+
+function paySuccess(){
+    document.querySelector(".checkout-box").innerHTML = `
+        <h2>✅ Оплата прошла успешно</h2>
+        <p>Спасибо за заказ!</p>
+        <button class="btn" onclick="closeCheckout()">Закрыть</button>
+    `;
+    localStorage.removeItem("cart");
+    updateCart();
+}
+
+updateCart();
+</script>
+
+</body>
+</html>
